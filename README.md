@@ -298,11 +298,24 @@ searchads reports campaigns \
   --start-date 2024-01-01 \
   --end-date 2024-01-31
 
+# Get campaign reports with daily granularity
+searchads reports campaigns \
+  -g DAILY \
+  --start-date 2024-01-01 \
+  --end-date 2024-01-31
+
 # Get ad group reports
 searchads reports adgroups \
   --campaign-id 123456 \
   --start-date 2024-01-01 \
   --end-date 2024-01-31
+
+# Get ad group reports with hourly granularity
+searchads reports adgroups \
+  --campaign-id 123456 \
+  -g HOURLY \
+  --start-date 2024-01-01 \
+  --end-date 2024-01-01
 
 # Geo search
 searchads geo search --word "California" --country US --entity AdminArea

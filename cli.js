@@ -186,6 +186,7 @@ reports
   .description('Get campaign reports')
   .requiredOption('-s, --start-date <date>', 'Start date (YYYY-MM-DD)')
   .requiredOption('-e, --end-date <date>', 'End date (YYYY-MM-DD)')
+  .option('-g, --granularity <granularity>', 'Report granularity (HOURLY, DAILY, WEEKLY, MONTHLY)', null)
   .option('-l, --limit <number>', 'Limit results', '1000')
   .action(async (options) => {
     try {
@@ -198,9 +199,9 @@ reports
         [],
         'countryOrRegion',
         true,
-        true,
-        true,
-        null,
+        options.granularity ? false : true,  // No row totals with granularity
+        options.granularity ? false : true,  // No grand totals with granularity
+        options.granularity,
         0,
         parseInt(options.limit)
       );
@@ -216,6 +217,7 @@ reports
   .requiredOption('-c, --campaign-id <campaignId>', 'Campaign ID')
   .requiredOption('-s, --start-date <date>', 'Start date (YYYY-MM-DD)')
   .requiredOption('-e, --end-date <date>', 'End date (YYYY-MM-DD)')
+  .option('-g, --granularity <granularity>', 'Report granularity (HOURLY, DAILY, WEEKLY, MONTHLY)', null)
   .option('-l, --limit <number>', 'Limit results', '1000')
   .action(async (options) => {
     try {
@@ -228,9 +230,9 @@ reports
         'ASCENDING',
         [],
         true,
-        true,
-        true,
-        null,
+        options.granularity ? false : true,  // No row totals with granularity
+        options.granularity ? false : true,  // No grand totals with granularity
+        options.granularity,
         null,
         0,
         parseInt(options.limit)
