@@ -17,7 +17,7 @@ async function findAds(
   sortField = 'creativeType',
   sortOrder = 'ASCENDING',
   conditions = [],
-  limit = 1000,
+  limit = 0,
   offset = 0
 ) {
   const data = {

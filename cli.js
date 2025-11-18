@@ -187,7 +187,7 @@ reports
   .requiredOption('-s, --start-date <date>', 'Start date (YYYY-MM-DD)')
   .requiredOption('-e, --end-date <date>', 'End date (YYYY-MM-DD)')
   .option('-g, --granularity <granularity>', 'Report granularity (HOURLY, DAILY, WEEKLY, MONTHLY)', null)
-  .option('-l, --limit <number>', 'Limit results', '1000')
+  .option('-l, --limit <number>', 'Limit results (0 for all)', '0')
   .action(async (options) => {
     try {
       const api = createClient(program.opts());
@@ -218,7 +218,7 @@ reports
   .requiredOption('-s, --start-date <date>', 'Start date (YYYY-MM-DD)')
   .requiredOption('-e, --end-date <date>', 'End date (YYYY-MM-DD)')
   .option('-g, --granularity <granularity>', 'Report granularity (HOURLY, DAILY, WEEKLY, MONTHLY)', null)
-  .option('-l, --limit <number>', 'Limit results', '1000')
+  .option('-l, --limit <number>', 'Limit results (0 for all)', '0')
   .action(async (options) => {
     try {
       const api = createClient(program.opts());

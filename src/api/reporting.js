@@ -29,7 +29,7 @@ async function _getData(options) {
   
   const rows = [];
   const grandTotals = [];
-  const pageLimit = limit === 0 ? 1000 : limit;
+  const pageLimit = limit === 0 ? 25000 : limit;
   let currentOffset = offset;
   
   while (true) {
@@ -150,7 +150,7 @@ async function getCampaignsReportByDate(
   returnGrandTotals = true,
   granularity = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'campaigns',
@@ -183,7 +183,7 @@ async function getAdgroupsReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'adgroups',
@@ -217,7 +217,7 @@ async function getKeywordsReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'keywords',
@@ -251,7 +251,7 @@ async function getKeywordLevelWithinAdgroupReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'keywords_adgroup',
@@ -286,7 +286,7 @@ async function getSearchtermsReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'searchterms',
@@ -320,7 +320,7 @@ async function getSearchtermLevelWithinAdgroupReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'searchterms_adgroup',
@@ -355,7 +355,7 @@ async function getCreativesetsReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'creativesets',
@@ -389,7 +389,7 @@ async function getAdLevelReportByDate(
   granularity = null,
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'ads',
@@ -424,7 +424,7 @@ async function impressionShareReports(
   granularity = 'DAILY',
   groupBy = null,
   offset = 0,
-  limit = 1000
+  limit = 0
 ) {
   return await _getData.call(this, {
     dataType: 'impression_share_report',

@@ -70,7 +70,7 @@ async function findAdgroupCreativesets(
   conditions = [],
   sortField = 'id',
   sortOrder = 'ASCENDING',
-  limit = 1000,
+  limit = 0,
   offset = 0
 ) {
   console.warn("This method is deprecated since v4");
@@ -91,7 +91,7 @@ async function findAdgroupCreativesets(
 /**
  * DEPRECATED: Fetches all Creative Sets assigned to an organization
  */
-async function findCreativesets(conditions = [], limit = 1000, offset = 0) {
+async function findCreativesets(conditions = [], limit = 0, offset = 0) {
   console.warn("This method is deprecated since v4");
   const data = {
     selector: {

@@ -32,7 +32,7 @@ async function getLocalities(countryCode) {
   return response.data;
 }
 
-async function getGeoLocationsList(geoId, entity, limit = 1000, offset = 0) {
+async function getGeoLocationsList(geoId, entity, limit = 0, offset = 0) {
   const data = { id: geoId, entity };
   
   const response = await this.apiCall('search/geo', {

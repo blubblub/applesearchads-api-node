@@ -16,7 +16,7 @@ async function findCampaignNegativeKeywords(
   sortField = 'id',
   sortOrder = 'ASCENDING',
   conditions = [],
-  limit = 1000,
+  limit = 0,
   offset = 0
 ) {
   const data = {
@@ -41,7 +41,7 @@ async function getCampaignNegativeKeyword(campaignId, keywordId) {
 async function getCampaignNegativeKeywords(campaignId, limit = 0, offset = 0) {
   const results = [];
   let currentOffset = offset;
-  const pageLimit = limit === 0 ? 1000 : limit;
+  const pageLimit = limit === 0 ? 25000 : limit;
   
   while (true) {
     const response = await this.apiCall(
@@ -93,7 +93,7 @@ async function findAdgroupNegativeKeywords(
   sortField = 'id',
   sortOrder = 'ASCENDING',
   conditions = [],
-  limit = 1000,
+  limit = 0,
   offset = 0
 ) {
   const data = {

@@ -21,7 +21,7 @@ async function createCampaign(appId, countries, name, budget, dailyBudget, curre
 /**
  * Finds campaigns using search criteria
  */
-async function findCampaigns(sortField = 'id', sortOrder = 'ASCENDING', conditions = [], limit = 1000, offset = 0) {
+async function findCampaigns(sortField = 'id', sortOrder = 'ASCENDING', conditions = [], limit = 0, offset = 0) {
   const data = {
     pagination: { offset, limit },
     orderBy: [{ field: sortField, sortOrder: sortOrder }],
@@ -46,7 +46,7 @@ async function getCampaign(campaignId) {
 async function getCampaigns(limit = 0, offset = 0) {
   const results = [];
   let currentOffset = offset;
-  const pageLimit = limit === 0 ? 1000 : limit;
+  const pageLimit = limit === 0 ? 25000 : limit;
   let retries = 0;
   
   while (true) {

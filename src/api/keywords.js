@@ -22,7 +22,7 @@ async function findTargetingKeywords(
   sortField = 'id',
   sortOrder = 'ASCENDING',
   conditions = [],
-  limit = 1000,
+  limit = 0,
   offset = 0
 ) {
   const data = {
@@ -53,7 +53,7 @@ async function getTargetingKeyword(campaignId, adgroupId, keywordId) {
 async function getTargetingKeywords(campaignId, adgroupId, limit = 0, offset = 0) {
   const results = [];
   let currentOffset = offset;
-  const pageLimit = limit === 0 ? 1000 : limit;
+  const pageLimit = limit === 0 ? 25000 : limit;
   
   while (true) {
     const response = await this.apiCall(
