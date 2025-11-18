@@ -383,7 +383,7 @@ searchads -v campaigns list
 
 - [Apple Search Ads API Documentation](https://developer.apple.com/documentation/apple_search_ads)
 - [App Store Connect](https://appstoreconnect.apple.com)
-- [GitHub Repository](https://github.com/yourusername/applesearchads-api-node)
+- [GitHub Repository](https://github.com/blubblub/applesearchads-api-node)
 
 ## License
 
