@@ -1,0 +1,39 @@
+{
+  "name": "applesearchads-api-node",
+  "version": "1.0.0",
+  "description": "Node.js wrapper for Apple Search Ads API with support for campaigns, ad groups, keywords, reporting, and more",
+  "main": "index.js",
+  "bin": {
+    "searchads": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "apple",
+    "search-ads",
+    "apple-search-ads",
+    "asa",
+    "api",
+    "advertising",
+    "marketing",
+    "app-store"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/applesearchads-api-node.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+    "axios": "^1.13.2",
+    "commander": "^14.0.2",
+    "dotenv": "^17.2.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
