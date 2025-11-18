@@ -121,10 +121,24 @@ async function _getData(options) {
       return null;
     }
     
-    rows.push(...response.data.reportingDataResponse.row);
+    // Safely handle row data (might be array or single object)
+    const rowData = response.data.reportingDataResponse.row;
+    if (rowData) {
+      if (Array.isArray(rowData)) {
+        rows.push(...rowData);
+      } else {
+        rows.push(rowData);
+      }
+    }
     
+    // Safely handle grandTotals data
     if (returnGrandTotals && response.data.reportingDataResponse.grandTotals) {
-      grandTotals.push(...response.data.reportingDataResponse.grandTotals);
+      const grandTotalsData = response.data.reportingDataResponse.grandTotals;
+      if (Array.isArray(grandTotalsData)) {
+        grandTotals.push(...grandTotalsData);
+      } else {
+        grandTotals.push(grandTotalsData);
+      }
     }
     
     const totalResults = response.pagination?.totalResults || 0;
