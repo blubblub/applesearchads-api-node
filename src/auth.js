@@ -2,6 +2,21 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const fs = require('fs');
 
+const SECRET_RESPONSE_FIELDS = ['access_token', 'refresh_token', 'id_token', 'client_secret'];
+
+function redactTokenPayload(data) {
+  if (!data || typeof data !== 'object') {
+    return data;
+  }
+  const copy = { ...data };
+  for (const field of SECRET_RESPONSE_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(copy, field)) {
+      copy[field] = '[redacted]';
+    }
+  }
+  return copy;
+}
+
 /**
  * Generates a JWT client secret for OAuth authentication
  * @param {string} keyContent - The private key content in PEM format
@@ -69,7 +84,7 @@ async function getAccessToken(clientSecret, clientId, verbose = false) {
     );
     
     if (verbose) {
-      console.log('OAuth token response:', response.data);
+      console.log('OAuth token response:', redactTokenPayload(response.data));
     }
     
     return response.data.access_token;
@@ -146,7 +161,7 @@ class AuthManager {
       );
       
       if (this.config.verbose) {
-        console.log('Generated client secret:', this.clientSecret);
+        console.log('Generated client secret: [redacted]');
       }
     }
     
@@ -158,7 +173,7 @@ class AuthManager {
     );
     
     if (this.config.verbose) {
-      console.log('Obtained access token:', this.accessToken);
+      console.log('Obtained access token: [redacted]');
     }
     
     return this.accessToken;

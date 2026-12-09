@@ -355,7 +355,7 @@ const someCampaigns = await api.getCampaigns(100);
 
 ## Debugging
 
-Enable verbose logging to see all API requests and responses:
+Enable verbose logging to see all API requests and responses. Access tokens, client secrets, and `Authorization` headers are redacted:
 
 ```javascript
 const api = new SearchAdsAPI({ verbose: true });

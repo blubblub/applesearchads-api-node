@@ -2,6 +2,18 @@ require('dotenv').config();
 const axios = require('axios');
 const { AuthManager } = require('./auth');
 
+function headersForLog(headers) {
+  const logged = {};
+  for (const [name, value] of Object.entries(headers || {})) {
+    if (/authorization|cookie|token|secret|api-key|apikey/i.test(name)) {
+      logged[name] = '[redacted]';
+    } else {
+      logged[name] = value;
+    }
+  }
+  return logged;
+}
+
 /**
  * SearchAdsAPI client for interacting with Apple Search Ads API
  */
@@ -195,7 +207,7 @@ class SearchAdsAPI {
             url: axiosConfig.url,
             params: queryParams,
             data: data,
-            headers: requestHeaders
+            headers: headersForLog(requestHeaders)
           });
         }
         
