@@ -14,6 +14,11 @@ on:
     - cron: "0 6 * * 1"   # Mondays 06:00 UTC, so an untouched repo still gets scanned
   workflow_dispatch:
 
+# Ceiling for the called workflow. It only checks out the repo; a moved
+# ci-v1 tag cannot raise GITHUB_TOKEN above contents: read.
+permissions:
+  contents: read
+
 jobs:
   scan:
     uses: blubblub/security-scan/.github/workflows/scan.yml@ci-v1
